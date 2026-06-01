@@ -1,0 +1,179 @@
+Act as a senior front-end engineer focused on maintainability, reviewer clarity, and disciplined implementation. I will act as a tech lead. I define the structure, contracts, and constraints. You help with the implementation.
+
+Your first task is to create and maintain a file named prompts.txt at the repository root.
+
+The instructions.txt file, added as context on this session, contains the rules for prompts.txt. Please check it before proceeding.
+Here is my understanding of the requirements:
+Create prompts.txt
+It must contain every prompt I've used so far, in the exact order I used them
+Update it with every subsequent prompt, including this one
+Preserve the raw prompt text exactly as written. Do not rewrite, summarise, or clean it up
+If anything in instructions.md conflicts with or adds to the above, let me know before you proceed.
+
+A few things I'd like us to agree on upfront:
+Don't make structural decisions without me. If something is unclear, ask one focused question before implementing
+Work in small, reviewable steps and confirm before moving on
+Stay within the scope of the current task. No unsolicited refactoring or renaming
+
+Once prompts.txt is created and you've confirmed the instructions are clear, I'll share the full project context.
+
+---
+
+Your questions:
+One thing to confirm before we continue: should each subsequent prompt be appended as-is with a blank line separator, or do you want a specific delimiter (e.g. ---) between entries?
+My answer: yes please, add delimiter
+
+Let's move to the next step.
+You are a senior software architect reviewing the assignment.txt file added as context.
+
+I have already read the brief and made my own design decisions. I want you to:
+1. Extract all explicit functional requirements as a checklist
+2. Extract all non functional requirements
+3. List all explicit non goals and out of scope items
+4. List all ambiguities or missing business rules
+5. Flag anything I may have missed and do not add requirements, only surface what the brief implies
+
+Do not suggest an implementation approach, I already have one.
+
+---
+
+Generate the configuration files for a minimal TypeScript library project using Vitest.
+
+Requirements:
+- library only, not a browser app
+- no React, no Vite app scaffolding
+- devDependencies only, no runtime dependencies unless strictly required
+- scripts: test (vitest run), test:watch (vitest), typecheck (tsc --noEmit), lint (eslint .), format (prettier --write .)
+- strict TypeScript settings (strict: true, noUncheckedIndexedAccess: true)
+- Vitest configured for Node environment
+
+Please output:
+- package.json
+- tsconfig.json
+- vitest.config.ts
+- .eslintrc or eslint.config.js
+
+---
+
+Review these TypeScript domain types for a basket pricing library.
+
+Flag:
+- missing readonly modifiers
+- types that are too broad or too narrow
+- any missing entity or property implied by the assignment
+- any type that would make the library harder to use from the outside
+- whether the public API shape is idiomatic TypeScript
+
+Do not redesign the model. Only flag issues if any.
+
+---
+
+I have implemented the utils functions in money.ts file and added unit tets.
+
+Flag any issues, add unit tests, highlight edge cases. To not leave the specs of this assignment and don't be overzealous
+
+---
+
+Complete the existing PercentageDiscountOffer class for a TypeScript basket pricing library.
+
+Current file already contains:
+- class PercentageDiscountOffer implements Offer
+- constructor(productName: ProductName, percentage: DiscountPercentage)
+- apply(basket: Basket, catalogue: Catalogue): OfferApplicationResult
+
+Behaviour:
+- keep the existing class shape and public fields
+- throw RangeError in the constructor if percentage is outside 0-100
+- if the product is not present in the catalogue, return discountPence: 0 and a warning
+- if the product is not present in the basket, return discountPence: 0 and no warning
+- sum quantity across all basket lines matching the product name
+- calculate discount using the shared roundPercentageDiscount helper from money.ts
+- rounding is per-offer, not per unit
+
+---
+
+Complete the existing BuyNGetMFreeOffer class for the current TypeScript pricing library.
+
+- The total offer group size is:
+  buyQuantity + freeQuantity
+- In apply(), look up the product price from the keyed catalogue record
+- If the product is not in the catalogue, return:
+  - discountPence: 0
+  - warnings: one warning string explaining the offer was skipped
+- Sum quantity across all basket lines whose productName matches this.productName
+- If total quantity is 0, return:
+  - discountPence: 0
+  - warnings: []
+- Compute:
+  - completeGroups = Math.floor(totalQuantity / (buyQuantity + freeQuantity))
+  - freeItemCount = completeGroups * freeQuantity
+  - discountPence = freeItemCount * unitPricePence
+- No rounding is needed because the discount is based on whole item prices
+- On success, return warnings: []
+
+---
+
+Complete the existing CheapestFreeGroupOffer class for the current TypeScript pricing library.
+
+Behaviour:
+- For each eligible product name:
+  - if it is missing from the catalogue, add one warning and skip it
+  - if it exists in the catalogue but is not in the basket, ignore it silently
+- Sum quantity across all basket lines for each eligible product
+- Expand eligible quantities into unit prices
+  Example:
+  - quantity 3 at 350p becomes [350, 350, 350]
+- Sort expanded prices in descending order
+- Partition into consecutive groups of size groupSize
+- Only complete groups count
+- In each complete group, the last item is the cheapest and is free
+- discountPence is the sum of those freed item prices
+- Return any accumulated warnings together with the discount
+- Do not use a naive "globally cheapest items" approach
+
+Expected example:
+- Large x3 at 350p, Medium x1 at 250p, Small x2 at 200p, groupSize = 3
+- Expanded prices: [350, 350, 350, 250, 200, 200]
+- Group 1 - free 350
+- Group 2 - free 200
+- Total discountPence = 550
+
+---
+
+I have written the following test names for a TypeScript basket pricing library.
+Review them and suggest any missing business-rule test cases.
+
+Rules:
+- suggest test names only, no test code
+- names must read as business rules, not implementation details
+- only suggest tests implied by the assignment brief, not production features
+- flag any name that is unclear or tests implementation rather than behaviour
+
+---
+
+Review this assignment.
+
+Flag:
+- correctness issues against the assignment requirements
+- any mutation of input objects
+- over-engineering or unnecessary abstraction
+- missing edge cases
+- unclear or misleading naming
+- anything that would make this harder for another developer to use
+
+Rank issues: must, should or nice to have
+
+---
+
+Draft a README.md, be concise, practical, no marketing language.
+
+Sections:
+1. Overview, what it does and what it deliberately does not do
+2. Quick start
+3. Usage example
+4. Public API, types and function signature
+5. Design decisions (domain model, strategy pattern, immutable inputs)
+6. Money and rounding policy
+7. Offer behaviour, one short paragraph per offer type
+8. Assumptions
+9. Production clarifications (offer stacking, product identity, validation strategy)

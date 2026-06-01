@@ -1,0 +1,14 @@
+Thank you for your interest in the Senior React Frontend Engineer position at CRU. Weâ€™re excited to move forward with the next step in the interview process.
+
+You will find attached, a takeâ€‘home assignment designed to give you a chance to showcase your skills in a way that aligns with the work youâ€™ll be doing in this role.
+
+Guidance about using LLMs for the takeâ€‘home
+The use of LLMs (large language models) is allowed for this take-home task. If you choose to use LLM assistance, you must maintain a plain text file named prompts.txt throughout the assignment and include it in your submission.
+
+Please update prompts.txt as you work and keep it current with each commit. In other words, whenever you make a commit, prompts.txt should already contain EVERY prompt you have used up to that point, in the exact order you executed them. It should not be written or reconstructed at the end of the project.
+
+Please keep the prompts clear and unmodified, using the raw prompt text you sent to the model. Your prompts will be reviewed alongside the rest of your deliverable. If you have any questions about what to include in prompts.txt, ask before submitting.
+
+When youâ€™re ready, please send me your completed assignment.
+
+Looking forward to seeing your work!
